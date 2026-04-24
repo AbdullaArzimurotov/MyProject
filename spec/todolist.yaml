@@ -1,0 +1,72 @@
+module: ToDoListManager
+
+non_functional_requirements:
+  - id: NFR-1
+    desc: "ID'lar unikal bo'lishi kerak"
+  - id: NFR-2
+    desc: "Status faqat Выполнена yoki Не выполнена"
+  - id: NFR-3
+    desc: "Operatsiyalar ma'lumotlar yaxlitligini buzmasligi kerak"
+
+methods:
+  - name: AddTask
+    req_functional: ["1"]
+    req_non_functional: ["NFR-1", "NFR-2", "NFR-3"]
+    signature: "void AddTask(string description)"
+    pre: "description != null && !string.IsNullOrWhiteSpace(description)"
+    post: "Yangi unikal ID bilan vazifa qoshildi, Status = Не выполнена"
+    equivalence_classes:
+      - case: "Valid tavsif"
+        inputs: ["Hisobot yozish"]
+        expected: "Vazifa qoshildi"
+      - case: "Bosh satr"
+        inputs: [""]
+        expected: "ArgumentException"
+      - case: "Null qiymat"
+        inputs: [null]
+        expected: "ArgumentException"
+
+  - name: RemoveTask
+    req_functional: ["2"]
+    req_non_functional: ["NFR-3"]
+    signature: "void RemoveTask(int id)"
+    pre: "true"
+    post: "ID mavjud - ochirildi; ID yoq - holat ozgarmadi"
+    equivalence_classes:
+      - case: "Mavjud ID"
+        inputs: [1]
+        expected: "Vazifa ochirildi"
+      - case: "Mavjud bolmagan ID"
+        inputs: [999]
+        expected: "Holat ozgarmadi"
+
+  - name: MarkTaskAsCompleted
+    req_functional: ["3"]
+    req_non_functional: ["NFR-2", "NFR-3"]
+    signature: "void MarkTaskAsCompleted(int id)"
+    pre: "true"
+    post: "ID mavjud va bajarilmagan - status ozgardi; aks holda ozgarmadi"
+    equivalence_classes:
+      - case: "Bajarilmagan vazifa"
+        inputs: [1]
+        expected: "Status Vypolnena ga ozgardi"
+      - case: "Allaqachon bajarilgan"
+        inputs: [2]
+        expected: "Holat ozgarmadi"
+      - case: "Topilmagan ID"
+        inputs: [999]
+        expected: "Holat ozgarmadi"
+
+  - name: GetTasks
+    req_functional: ["4"]
+    req_non_functional: ["NFR-1", "NFR-2"]
+    signature: "string[] GetTasks()"
+    pre: "true"
+    post: "Massiv qaytaradi formatda: ID. Tavsif [Status]"
+    equivalence_classes:
+      - case: "Bosh royxat"
+        inputs: []
+        expected: "Uzunligi 0 massiv"
+      - case: "Vazifalar bor royxat"
+        inputs: []
+        expected: "Formatlangan satrlar massivi"
