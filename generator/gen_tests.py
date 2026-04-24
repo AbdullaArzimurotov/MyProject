@@ -8,6 +8,7 @@ TEST_FILE_TEMPLATE = """// AUTO-GENERATED TESTS. DO NOT EDIT MANUALLY.
 using System;
 using NUnit.Framework;
 using Lab.Interfaces;
+using Module.Core;
 
 namespace Module.Tests
 {{
@@ -98,8 +99,6 @@ def main():
     out_file = out_dir / f"{module_name}Tests.Generated.cs"
     out_file.write_text(content, encoding="utf-8")
     print(f"[OK] Yaratildi: {out_file}")
-    print(f"     Metodlar: {len(spec['methods'])}")
-    print(f"     Testlar: {sum(len(m.get('equivalence_classes',[])) for m in spec['methods'])}")
 
 if __name__ == "__main__":
     main()
